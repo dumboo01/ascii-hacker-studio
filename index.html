@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050807" />
+    <meta name="description" content="Turn videos into animated ASCII art with a soft hacker-style intro." />
+    <title>ASCII Hacker Studio</title>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="ASCII Hacker Studio home">
+          <span class="brand-mark">ア</span>
+          <span>ASCII<span class="brand-accent">.STUDIO</span></span>
+        </a>
+        <span class="status"><i></i> BROWSER PROCESSING</span>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">VIDEO TRANSFORMATION / 001</p>
+        <h1>Turn your video into<br /><span>living ASCII.</span></h1>
+        <p class="subtitle">A cinematic character-rendered video with a soft hacker-style scan reveal. Your original audio stays in sync.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="panel upload-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">INPUT SOURCE</p>
+              <h2>Select your video</h2>
+            </div>
+            <span class="step">01 / 03</span>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="videoInput">
+            <input id="videoInput" type="file" accept="video/*" />
+            <span class="upload-icon">↑</span>
+            <strong>Drop a video here</strong>
+            <span>or <u>browse files</u></span>
+            <small>MP4, MOV, WEBM · Processed locally in your browser</small>
+          </label>
+
+          <div class="file-meta" id="fileMeta" hidden>
+            <span class="file-icon">▣</span>
+            <div class="file-copy">
+              <strong id="fileName">video.mp4</strong>
+              <small id="fileInfo">Ready to process</small>
+            </div>
+            <button class="text-button" id="removeVideo" type="button">Remove</button>
+          </div>
+
+          <div class="settings">
+            <div class="setting-row">
+              <label for="columns">ASCII detail <span id="columnsValue">120 columns</span></label>
+              <input id="columns" type="range" min="70" max="180" value="120" step="10" />
+            </div>
+            <div class="setting-row">
+              <label for="introDuration">Hacker intro <span id="introValue">4 seconds</span></label>
+              <input id="introDuration" type="range" min="1" max="7" value="4" step="1" />
+            </div>
+            <div class="setting-row toggle-row">
+              <div>
+                <label for="greenMode">Green terminal glow</label>
+                <small>Subtle green code texture during reveal</small>
+              </div>
+              <label class="switch">
+                <input id="greenMode" type="checkbox" checked />
+                <span></span>
+              </label>
+            </div>
+          </div>
+
+          <button class="primary-button" id="startButton" type="button" disabled>
+            <span>Generate ASCII video</span><b>↗</b>
+          </button>
+          <p class="privacy-note">◇ Your video is not uploaded to a server. Everything runs on this device.</p>
+        </div>
+
+        <div class="panel preview-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">LIVE OUTPUT</p>
+              <h2>ASCII preview</h2>
+            </div>
+            <span class="step">02 / 03</span>
+          </div>
+
+          <div class="preview-frame">
+            <canvas id="outputCanvas" width="960" height="540"></canvas>
+            <div class="preview-placeholder" id="placeholder">
+              <span>▦</span>
+              <strong>Awaiting video input</strong>
+              <small>Your ASCII preview will appear here</small>
+            </div>
+            <div class="preview-tag"><i></i> LIVE RENDER</div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-label"><span id="progressText">READY</span><span id="progressPercent">0%</span></div>
+            <div class="progress-track"><div id="progressBar"></div></div>
+          </div>
+
+          <div class="preview-footer">
+            <span id="renderStatus">Choose a video to begin</span>
+            <span class="audio-indicator">♫ AUDIO SYNC</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-panel panel" id="resultPanel" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">EXPORT READY</p>
+            <h2>Your ASCII video is ready</h2>
+          </div>
+          <span class="step">03 / 03</span>
+        </div>
+        <div class="result-content">
+          <div>
+            <strong id="resultName">ascii-hacker-video.webm</strong>
+            <p>Video and original audio are combined in one file.</p>
+          </div>
+          <a class="download-button" id="downloadButton" download="ascii-hacker-video.webm">Download video <span>↓</span></a>
+        </div>
+        <p class="format-note">Export format: WebM. MP4 recording support varies by browser; WebM is used for reliable audio/video synchronization.</p>
+      </section>
+
+      <footer>
+        <span>ASCII.STUDIO <span class="muted">/ BUILT FOR THE CURIOUS</span></span>
+        <span>LOCAL PROCESSING · NO SERVER UPLOAD</span>
+      </footer>
+    </main>
+
+    <video id="sourceVideo" playsinline muted></video>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
